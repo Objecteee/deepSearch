@@ -1,0 +1,9 @@
+{
+  "name": "deepsearch",
+  "private": true,
+  "version": "0.1.0",
+  "description": "HackRadar — 根包仅做编排；各站点爬虫见 crawler/<站点>/",
+  "scripts": {
+    "crawler:mlh": "npm run fetch --prefix crawler/mlh --"
+  }
+}

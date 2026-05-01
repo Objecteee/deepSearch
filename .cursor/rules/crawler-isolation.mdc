@@ -1,0 +1,31 @@
+---
+description: 各站点爬虫必须隔离在 crawler/<站点名> 下，独立依赖与入口
+alwaysApply: true
+---
+
+# 爬虫目录约定（HackRadar / deepSearch）
+
+详细说明（何时抽公共包、workspace 演进、根目录 `package.json` 用途）见仓库根目录 **[AGENTS.md](../../AGENTS.md)**。
+
+## 放置规则
+
+- **每个目标站点（或站点族）独占一个目录**：`crawler/<网站标识>/`。
+  - 示例：`crawler/mlh` 对应 Major League Hacking（mlh.com / 相关子域）。
+  - 新站点新增 `crawler/<新标识>/`，**禁止**把站点逻辑散落在仓库根目录的 `src/`、`scripts/` 等公共区（除非是无站点的共享内核，且需经评审后再抽到例如 `packages/crawler-core`）。
+
+## 独立性要求
+
+每个 `crawler/<站点>/` 目录应做到：
+
+1. **自有 `package.json`**：该站点爬虫所需的运行时依赖（如 `playwright`、`cheerio`、`zod`）声明在本目录，**不在根 `package.json` 为该站点单独堆依赖**。
+2. **自有 `tsconfig.json`**（若使用 TypeScript）：`include` 仅覆盖本目录下的源码与脚本。
+3. **自有启动方式**：通过本目录 `package.json` 的 `scripts`（例如 `npm run fetch`）启动；根目录如需便捷命令，仅允许 **薄封装**（例如 `npm run crawler:mlh` → `npm run fetch --prefix crawler/mlh`），不得在根目录实现业务爬虫逻辑。
+
+## 数据与调试输出
+
+- 默认将抓取结果、调试产物写入 **`crawler/<站点>/data/`、`crawler/<站点>/debug/`**（或该子项目内约定的子路径），避免与根目录或其它爬虫混淆。
+
+## 对 AI / 贡献者的提示
+
+- 修改或新增爬虫时，先定位 `crawler/<站点名>/`，不要从根目录复制粘贴出第二套逻辑。
+- 跨站点复用代码前，优先在本站点内复制最小必要片段；确需共享时再抽公共包，避免隐式耦合。

@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.DS_Store
+
+# 各站点独立爬虫子包（数据与依赖均在 crawler/<站点>/ 下）
+crawler/**/node_modules/
+crawler/**/data/
+crawler/**/debug/
+
+# 根目录不再用于爬虫产出；若存在遗留 data/debug 仍忽略
+/data/
+/debug/
